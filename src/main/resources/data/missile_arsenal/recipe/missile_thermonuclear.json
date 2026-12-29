@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"DDD",
+		"DBD",
+		"DSD"
+	],
+	"key": {
+		"D": { "item": "minecraft:diamond_block" },
+		"B": { "item": "missile_arsenal:missile_nuclear" },
+		"S": { "item": "minecraft:nether_star" }
+	},
+	"result": {
+		"id": "missile_arsenal:missile_thermonuclear",
+		"count": 1
+	}
+}

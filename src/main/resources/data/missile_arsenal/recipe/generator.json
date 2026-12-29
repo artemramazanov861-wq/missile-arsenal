@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"IWI",
+		"IFI",
+		"IRI"
+	],
+	"key": {
+		"I": { "item": "minecraft:iron_ingot" },
+		"W": { "item": "minecraft:copper_ingot" },
+		"F": { "item": "minecraft:furnace" },
+		"R": { "item": "minecraft:redstone_block" }
+	},
+	"result": {
+		"id": "missile_arsenal:generator",
+		"count": 1
+	}
+}

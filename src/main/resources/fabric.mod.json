@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "missile_arsenal",
+	"version": "${version}",
+	"name": "Missile Arsenal",
+	"description": "Пусковая установка, батареи, генераторы и три вида ракет — от баллистической до термоядерной.",
+	"authors": [
+		"Ты и ZCode"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.missilearsenal.MissileArsenal"
+		],
+		"client": [
+			"com.missilearsenal.client.MissileArsenalClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

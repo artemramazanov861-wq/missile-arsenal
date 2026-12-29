@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CCC",
+		"GIG",
+		"IRI"
+	],
+	"key": {
+		"C": { "item": "minecraft:copper_ingot" },
+		"G": { "item": "minecraft:gunpowder" },
+		"I": { "item": "minecraft:iron_ingot" },
+		"R": { "item": "minecraft:redstone_block" }
+	},
+	"result": {
+		"id": "missile_arsenal:missile_ballistic",
+		"count": 1
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"replace": false,
+	"values": [
+		"missile_arsenal:launcher",
+		"missile_arsenal:generator",
+		"missile_arsenal:battery"
+	]
+}

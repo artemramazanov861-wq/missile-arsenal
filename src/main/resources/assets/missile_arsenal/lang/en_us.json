@@ -1,0 +1,39 @@
+{
+	"itemgroup.missile_arsenal": "Missile Arsenal",
+
+	"block.missile_arsenal.launcher": "Missile Launcher",
+	"block.missile_arsenal.generator": "Combustion Generator",
+	"block.missile_arsenal.battery": "Energy Battery",
+
+	"item.missile_arsenal.missile_ballistic": "Ballistic Missile",
+	"item.missile_arsenal.missile_nuclear": "Nuclear Missile",
+	"item.missile_arsenal.missile_thermonuclear": "Thermonuclear Missile",
+
+	"tooltip.missile_arsenal.energy_cost": "Energy cost: %s",
+	"tooltip.missile_arsenal.blast_radius": "Blast radius: %s blocks",
+	"tooltip.missile_arsenal.max_range": "Max range: %s blocks",
+	"tooltip.missile_arsenal.nuclear_note": "Leaves a fire ring and poisons the area",
+	"tooltip.missile_arsenal.thermonuclear_note": "DO NOT launch near your base. Seriously.",
+
+	"gui.missile_arsenal.launch": "LAUNCH",
+	"gui.missile_arsenal.energy": "Network energy: %s / %s",
+	"gui.missile_arsenal.energy_label": "Network energy:",
+	"gui.missile_arsenal.energy_value": "Energy: %s",
+	"gui.missile_arsenal.heat": "Heat: %s%%",
+	"gui.missile_arsenal.status.0": "Status: READY",
+	"gui.missile_arsenal.status.1": "ERROR: no missile loaded",
+	"gui.missile_arsenal.status.2": "ERROR: not enough energy",
+	"gui.missile_arsenal.status.3": "ERROR: no target selected",
+	"gui.missile_arsenal.status.4": "ERROR: target out of range",
+	"gui.missile_arsenal.status.5": "RELOADING...",
+	"gui.missile_arsenal.map_view": "View: ±%s blocks",
+	"gui.missile_arsenal.map_zoom": "Mouse wheel — zoom",
+	"gui.missile_arsenal.loaded": "Loaded: %s",
+	"gui.missile_arsenal.insert_ammo": "Insert a missile (left)",
+	"gui.missile_arsenal.distance": "Distance: %s m",
+	"gui.missile_arsenal.target": "Target: %s, %s",
+	"gui.missile_arsenal.countdown": "LAUNCH IN %s",
+	"gui.missile_arsenal.generator_idle": "Generator: idle",
+	"gui.missile_arsenal.generator_burning": "Generator: burning fuel",
+	"gui.missile_arsenal.generator_hot": "WARNING: OVERHEATING!"
+}

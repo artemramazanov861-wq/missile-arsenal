@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"IRI",
+		"IOI",
+		"OOO"
+	],
+	"key": {
+		"I": { "item": "minecraft:iron_ingot" },
+		"R": { "item": "minecraft:redstone_block" },
+		"O": { "item": "minecraft:obsidian" }
+	},
+	"result": {
+		"id": "missile_arsenal:launcher",
+		"count": 1
+	}
+}

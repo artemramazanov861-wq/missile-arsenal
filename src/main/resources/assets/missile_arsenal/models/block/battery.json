@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"top": "missile_arsenal:block/battery_top",
+		"bottom": "missile_arsenal:block/battery_top",
+		"side": "missile_arsenal:block/battery_side"
+	}
+}

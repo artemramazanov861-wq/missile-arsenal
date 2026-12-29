@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"loaded=false": {
+			"model": "missile_arsenal:block/launcher"
+		},
+		"loaded=true": {
+			"model": "missile_arsenal:block/launcher"
+		}
+	}
+}

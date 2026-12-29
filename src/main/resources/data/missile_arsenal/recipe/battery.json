@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CWC",
+		"CRC",
+		"III"
+	],
+	"key": {
+		"C": { "item": "minecraft:copper_ingot" },
+		"W": { "item": "minecraft:copper_block" },
+		"R": { "item": "minecraft:redstone_block" },
+		"I": { "item": "minecraft:iron_ingot" }
+	},
+	"result": {
+		"id": "missile_arsenal:battery",
+		"count": 1
+	}
+}

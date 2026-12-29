@@ -1,0 +1,39 @@
+{
+	"itemgroup.missile_arsenal": "Ракетный арсенал",
+
+	"block.missile_arsenal.launcher": "Пусковая установка",
+	"block.missile_arsenal.generator": "Топливный генератор",
+	"block.missile_arsenal.battery": "Энергобатарея",
+
+	"item.missile_arsenal.missile_ballistic": "Баллистическая ракета",
+	"item.missile_arsenal.missile_nuclear": "Ядерная ракета",
+	"item.missile_arsenal.missile_thermonuclear": "Термоядерная ракета",
+
+	"tooltip.missile_arsenal.energy_cost": "Энергозатраты: %s",
+	"tooltip.missile_arsenal.blast_radius": "Радиус взрыва: %s блоков",
+	"tooltip.missile_arsenal.max_range": "Макс. дальность: %s блоков",
+	"tooltip.missile_arsenal.nuclear_note": "Оставляет кольцо огня, зона отравлена",
+	"tooltip.missile_arsenal.thermonuclear_note": "НЕ запускать рядом с базой. Серьёзно.",
+
+	"gui.missile_arsenal.launch": "ПУСК",
+	"gui.missile_arsenal.energy": "Энергия сети: %s / %s",
+	"gui.missile_arsenal.energy_label": "Энергия сети:",
+	"gui.missile_arsenal.energy_value": "Энергия: %s",
+	"gui.missile_arsenal.heat": "Тепло: %s%%",
+	"gui.missile_arsenal.status.0": "Статус: ГОТОВ",
+	"gui.missile_arsenal.status.1": "ОШИБКА: нет боеприпаса",
+	"gui.missile_arsenal.status.2": "ОШИБКА: недостаточно энергии",
+	"gui.missile_arsenal.status.3": "ОШИБКА: цель не выбрана",
+	"gui.missile_arsenal.status.4": "ОШИБКА: цель вне зоны поражения",
+	"gui.missile_arsenal.status.5": "ПЕРЕЗАРЯДКА...",
+	"gui.missile_arsenal.map_view": "Обзор: ±%s бл.",
+	"gui.missile_arsenal.map_zoom": "Колесо мыши — зум",
+	"gui.missile_arsenal.loaded": "Заряжено: %s",
+	"gui.missile_arsenal.insert_ammo": "Вставьте ракету (слева)",
+	"gui.missile_arsenal.distance": "Дистанция: %s м",
+	"gui.missile_arsenal.target": "Цель: %s, %s",
+	"gui.missile_arsenal.countdown": "ПУСК ЧЕРЕЗ %s",
+	"gui.missile_arsenal.generator_idle": "Генератор: покой",
+	"gui.missile_arsenal.generator_burning": "Генератор: сжигает топливо",
+	"gui.missile_arsenal.generator_hot": "ВНИМАНИЕ: ПЕРЕГРЕВ!"
+}
