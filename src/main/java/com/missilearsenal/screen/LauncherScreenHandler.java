@@ -37,9 +37,9 @@ public class LauncherScreenHandler extends ScreenHandler {
 	private int hasTarget;
 	private int ammoType = -1;
 
-	// позиции слотов
-	public static final int AMMO_SLOT_X = 14;
-	public static final int AMMO_SLOT_Y = 26;
+	// позиции слотов (совпадают с текстурой launcher.png 320x232)
+	public static final int AMMO_SLOT_X = 16;
+	public static final int AMMO_SLOT_Y = 32;
 
 	public LauncherScreenHandler(int syncId, PlayerInventory playerInventory, BlockPos pos, LauncherBlockEntity launcher) {
 		this(syncId, playerInventory);
@@ -246,12 +246,12 @@ public class LauncherScreenHandler extends ScreenHandler {
 		// инвентарь игрока
 		for (int row = 0; row < 3; row++) {
 			for (int col = 0; col < 9; col++) {
-				addSlot(new Slot(playerInventory, 9 + row * 9 + col, 79 + col * 18, 180 + row * 18));
+				addSlot(new Slot(playerInventory, 9 + row * 9 + col, 79 + col * 18, 152 + row * 18));
 			}
 		}
 		// хотбар
 		for (int col = 0; col < 9; col++) {
-			addSlot(new Slot(playerInventory, col, 79 + col * 18, 238));
+			addSlot(new Slot(playerInventory, col, 79 + col * 18, 210));
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.missilearsenal.client;
 
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -21,17 +22,24 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
  * Экран пусковой установки в духе Far Cry 6:
  * слева — боеприпас, энергия, статус и кнопка ПУСК,
  * справа — живая карта мира, кликом ставим цель.
+ *
+ * Размер окна 320x232 — помещается даже на 1080p при GUI-масштабе 4
+ * и на 768p при масштабе 3, ничего не обрезается.
  */
 public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 	private static final Identifier GUI_TEXTURE = Identifier.of(MissileArsenal.MOD_ID, "textures/gui/launcher.png");
 
 	// геометрия экрана
-	public static final int MAP_X = 148;
-	public static final int MAP_Y = 8;
-	public static final int MAP_SIZE = 160; // на экране
+	public static final int MAP_X = 164;
+	public static final int MAP_Y = 4;
+	public static final int MAP_SIZE = 144; // на экране
+	private static final int PANEL_TEXT_X = 16;
+	private static final int PANEL_TEXT_WIDTH = 123; // от x+16 до внутреннего края левой панели (x+139)
+	private static final int ENERGY_BAR_WIDTH = 116;
+
 	// блоков на тексель: от самого детального к самому общему (последний покрывает ±2304 — всю дальность термоядерной)
 	private static final int[] ZOOM_LEVELS = { 1, 2, 4, 8, 16, 24 };
-	private static final int DEFAULT_ZOOM = 1;
+	private static final int DEFAULT_ZOOM = 0;
 
 	private final MapCanvas canvas = MapCanvas.getInstance();
 	private final BlockPos launcherPos;
@@ -43,7 +51,7 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 		super(handler, inventory, title);
 		this.launcherPos = handler.launcherPos;
 		this.backgroundWidth = 320;
-		this.backgroundHeight = 264;
+		this.backgroundHeight = 232;
 	}
 
 	@Override
@@ -53,7 +61,7 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 
 		launchButton = ButtonWidget.builder(Text.translatable("gui.missile_arsenal.launch"), button -> {
 			ClientPlayNetworking.send(new ModPayloads.LaunchPayload(launcherPos));
-		}).dimensions(x + 10, y + 52, 84, 20).build();
+		}).dimensions(x + 16, y + 52, 116, 20).build();
 		addDrawableChild(launchButton);
 
 		canvas.rebuild(client.world, launcherPos, ZOOM_LEVELS[zoomIndex]);
@@ -73,7 +81,7 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 
 	@Override
 	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-		// super.render сам рисует фон и виджеты
+		// super.render сам рисует фон, слоты, кнопку и вызывает drawForeground с заголовком
 		super.render(context, mouseX, mouseY, delta);
 		drawMap(context);
 		drawInfo(context);
@@ -82,24 +90,23 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 	}
 
 	@Override
+	protected void drawForeground(DrawContext context, int mouseX, int mouseY) {
+		// только заголовок; стандартную надпись «Inventory» не показываем — она не нужна
+		context.drawTextWithShadow(textRenderer, title, 10, 8, 0xFFE6F2FA);
+	}
+
+	@Override
 	protected void drawBackground(DrawContext context, float delta, int mouseX, int mouseY) {
-		context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 320, 264);
+		context.drawTexture(GUI_TEXTURE, x, y, 0, 0, backgroundWidth, backgroundHeight, 320, 232);
 	}
 
 	private void drawMap(DrawContext context) {
 		int mx = x + MAP_X;
 		int my = y + MAP_Y;
 
-		// сама карта (192 текселя -> 160 экранных пикселей)
+		// сама карта (192 текселя -> 144 экранных пикселя)
 		context.drawTexture(canvas.getTextureId(), mx, my, MAP_SIZE, MAP_SIZE,
 				0.0f, 0.0f, MapCanvas.SIZE, MapCanvas.SIZE, MapCanvas.SIZE, MapCanvas.SIZE);
-
-		// рамка
-		int border = 0xFF3A4454;
-		context.fill(mx - 1, my - 1, mx + MAP_SIZE + 1, my, border);
-		context.fill(mx - 1, my + MAP_SIZE, mx + MAP_SIZE + 1, my + MAP_SIZE + 1, border);
-		context.fill(mx - 1, my, mx, my + MAP_SIZE, border);
-		context.fill(mx + MAP_SIZE, my, mx + MAP_SIZE + 1, my + MAP_SIZE, border);
 
 		// маркер установки (центр карты) — зелёный ромб
 		int cx = mx + MAP_SIZE / 2;
@@ -157,58 +164,66 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 		}
 	}
 
-	private void drawInfo(DrawContext context) {
-		int tx = x + 14;
-		var textRenderer = this.textRenderer;
+	private static String trim(TextRenderer tr, String text, int maxWidth) {
+		if (tr.getWidth(text) <= maxWidth) {
+			return text;
+		}
+		String t = text;
+		while (!t.isEmpty() && tr.getWidth(t + "..") > maxWidth) {
+			t = t.substring(0, t.length() - 1);
+		}
+		return t + "..";
+	}
 
-		// энергия сети
+	private void drawInfo(DrawContext context) {
+		int tx = x + PANEL_TEXT_X;
+		int maxW = PANEL_TEXT_WIDTH;
+		TextRenderer tr = this.textRenderer;
+
+		// название заряженной ракеты рядом со слотом
+		int ammoType = handler.getAmmoTypeOrdinal();
+		if (ammoType >= 0 && ammoType < MissileType.values().length) {
+			String name = Text.translatable(MissileType.values()[ammoType].translationKey()).getString();
+			context.drawTextWithShadow(tr, trim(tr, name, maxW - 22), x + 38, y + 36, 0xFFE8D8B8);
+		} else {
+			context.drawTextWithShadow(tr, trim(tr, Text.translatable("gui.missile_arsenal.no_missile").getString(), maxW - 22),
+					x + 38, y + 36, 0xFF8892A0);
+		}
+
+		// энергия сети: подпись, полоса и значение прямо на полосе
 		long energy = handler.getNetworkEnergy();
 		long capacity = handler.getNetworkCapacity();
-		float energyRatio = capacity > 0 ? (float) energy / capacity : 0f;
+		float energyRatio = capacity > 0 ? MathHelper.clamp((float) energy / capacity, 0f, 1f) : 0f;
 
-		context.drawTextWithShadow(textRenderer,
-				Text.translatable("gui.missile_arsenal.energy_label"), tx, y + 76, 0xFFBFD8E8);
-		context.fill(x + 14, y + 87, x + 98, y + 94, 0xFF1A1E26);
-		context.fill(x + 14, y + 87, x + 14 + (int) (84 * MathHelper.clamp(energyRatio, 0f, 1f)), y + 94, 0xFF3AC6FF);
-		context.drawTextWithShadow(textRenderer, energy + " / " + capacity, tx, y + 96, 0xFFE6F2FA);
+		context.drawTextWithShadow(tr, Text.translatable("gui.missile_arsenal.energy_label"), tx, y + 79, 0xFFBFD8E8);
+		context.fill(tx, y + 89, tx + ENERGY_BAR_WIDTH, y + 99, 0xFF10141B);
+		context.fill(tx, y + 89, tx + (int) (ENERGY_BAR_WIDTH * energyRatio), y + 99, 0xFF2E9AD4);
+		String value = energy + " / " + capacity;
+		context.drawTextWithShadow(tr, value, tx + (ENERGY_BAR_WIDTH - tr.getWidth(value)) / 2, y + 90, 0xFFF2F8FF);
 
 		// статус
 		int status = handler.getStatus();
 		int statusColor = status == LauncherBlockEntity.STATUS_READY ? 0xFF7CFF7C
 				: status == LauncherBlockEntity.STATUS_COOLDOWN ? 0xFFFFC24A : 0xFFFF6A6A;
-		context.drawTextWithShadow(textRenderer,
-				Text.translatable("gui.missile_arsenal.status." + status),
-				tx, y + 110, statusColor);
+		context.drawTextWithShadow(tr, trim(tr, Text.translatable("gui.missile_arsenal.status." + status).getString(), maxW),
+				tx, y + 105, statusColor);
 
-		// боеприпас
-		int ammoType = handler.getAmmoTypeOrdinal();
-		if (ammoType >= 0 && ammoType < MissileType.values().length) {
-			MissileType type = MissileType.values()[ammoType];
-			context.drawTextWithShadow(textRenderer,
-					Text.translatable("gui.missile_arsenal.loaded", Text.translatable(type.translationKey())),
-					tx, y + 122, 0xFFE8D8B8);
-			int distance = handler.hasTarget()
-					? (int) Math.sqrt(Math.pow(handler.getTargetX() - launcherPos.getX(), 2)
-							+ Math.pow(handler.getTargetZ() - launcherPos.getZ(), 2))
-					: 0;
-			context.drawTextWithShadow(textRenderer,
-					Text.translatable("gui.missile_arsenal.distance", distance),
-					tx, y + 134, 0xFFBFD8E8);
-		} else {
-			context.drawTextWithShadow(textRenderer,
-					Text.translatable("gui.missile_arsenal.insert_ammo"),
-					tx, y + 122, 0xFF888888);
-		}
+		// дистанция до цели
+		int distance = handler.hasTarget()
+				? (int) Math.sqrt(Math.pow(handler.getTargetX() - launcherPos.getX(), 2)
+						+ Math.pow(handler.getTargetZ() - launcherPos.getZ(), 2))
+				: 0;
+		context.drawTextWithShadow(tr, trim(tr, Text.translatable("gui.missile_arsenal.distance", distance).getString(), maxW),
+				tx, y + 116, 0xFFBFD8E8);
 
 		// цель
 		if (handler.hasTarget()) {
-			context.drawTextWithShadow(textRenderer,
-					Text.translatable("gui.missile_arsenal.target", handler.getTargetX(), handler.getTargetZ()),
-					tx, y + 147, 0xFFFFB0B0);
+			context.drawTextWithShadow(tr,
+					trim(tr, Text.translatable("gui.missile_arsenal.target", handler.getTargetX(), handler.getTargetZ()).getString(), maxW),
+					tx, y + 127, 0xFFFFB0B0);
 		} else {
-			context.drawTextWithShadow(textRenderer,
-					Text.translatable("gui.missile_arsenal.target_none"),
-					tx, y + 147, 0xFF888888);
+			context.drawTextWithShadow(tr, trim(tr, Text.translatable("gui.missile_arsenal.target_none").getString(), maxW),
+					tx, y + 127, 0xFF8892A0);
 		}
 	}
 
@@ -221,7 +236,7 @@ public class LauncherScreen extends HandledScreen<LauncherScreenHandler> {
 			int width = textRenderer.getWidth(text);
 			int blink = (countdown % 20 < 10) ? 0xFFFF2A2A : 0xFFA00000;
 			context.drawTextWithShadow(textRenderer, text,
-					mx + MAP_SIZE / 2 - width / 2, y + MAP_Y + 24, blink);
+					mx + MAP_SIZE / 2 - width / 2, y + MAP_Y + 8, blink);
 		}
 	}
 

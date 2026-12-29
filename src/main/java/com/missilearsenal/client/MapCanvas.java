@@ -25,6 +25,12 @@ public final class MapCanvas {
 	// цвета в формате ABGR (так их ждёт NativeImage.setColor)
 	private static final int UNKNOWN_A = 0xFF221812;
 	private static final int UNKNOWN_B = 0xFF1B140F;
+	// лёгкая «зернистость» карты (4x4), чтобы ровная трава не выглядела заливкой
+	private static final float[] GRAIN = {
+			0.965f, 1.030f, 0.990f, 1.015f,
+			0.985f, 1.010f, 0.950f, 1.020f,
+			0.995f, 1.005f, 0.975f, 1.035f,
+			1.000f, 0.980f, 1.020f, 0.960f };
 
 	private static MapCanvas instance;
 
@@ -150,6 +156,7 @@ public final class MapCanvas {
 						color = brighten(argb, 0.82f);
 					}
 				}
+				color = brighten(color, GRAIN[((ty & 3) << 2) | (tx & 3)]);
 				image.setColor(tx, ty, argbToAbgr(color));
 			}
 		}
